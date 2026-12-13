@@ -3,7 +3,9 @@
 Graphite and violet, two sharp detail colours, and everything a technical talk needs to show **change**:
 before/after panels, inline code diffs and tables that point at the result.
 
-**[Live showcase →](https://flaviomili.github.io/delta/)** · [Talks made with Delta](./TALKS.md)
+**[Live showcase](https://flaviomili.github.io/delta/)** 
+
+[Talks made with Delta](./TALKS.md)
 
 ## Use it
 
