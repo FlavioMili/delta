@@ -1,0 +1,49 @@
+{
+  "name": "slidev-theme-delta",
+  "version": "0.1.0",
+  "description": "Delta: a Slidev theme for technical talks. Graphite and violet, before/after panels, code diffs and tables that point at the result.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Flavio Milinanni (https://flaviomi.li)",
+  "homepage": "https://flaviomili.github.io/delta/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FlavioMili/delta.git"
+  },
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "files": [
+    "components",
+    "layouts",
+    "setup",
+    "styles"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "slidev build",
+    "dev": "slidev --open",
+    "export": "slidev export"
+  },
+  "slidev": {
+    "defaults": {
+      "colorSchema": "light",
+      "aspectRatio": "16/9",
+      "canvasWidth": 980,
+      "transition": "fade",
+      "fonts": {
+        "sans": "Rubik",
+        "mono": "JetBrains Mono",
+        "weights": "300,400,500,600,700",
+        "italic": true
+      }
+    }
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.2.1",
+    "vue": "^3.5.33"
+  }
+}

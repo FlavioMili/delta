@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# build & export output
+dist/
+*.pdf
+*.pptx
+slides-export*/
+
+# Slidev / Vite caches and generated files
+.vite-inspect/
+.remote-assets/
+components.d.ts
+*.local
+
+# logs
+npm-debug.log*
+*.log
+
+# env
+.env
+.env.*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
