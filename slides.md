@@ -1,5 +1,6 @@
 ---
 theme: ./
+colorSchema: light dark   # opens light; the ☾ button in the controls switches to dark
 title: Delta
 author: Flavio Milinanni
 affiliation: A Slidev theme for technical talks
@@ -46,6 +47,7 @@ section: Type & colour
 <style>
 .swatch { display: flex; flex-direction: column; gap: 0.15rem; padding: 4.2rem 0.75rem 0.65rem; border-radius: 6px; background: var(--c); color: #f5f3ee; font-size: 0.8rem; line-height: 1.3; }
 .swatch.light { color: #33312e; }
+html.dark .swatch { box-shadow: inset 0 0 0 1px rgba(245, 243, 238, 0.14); }
 .swatch b { font-family: var(--ft-font-display); font-weight: 400; font-size: 1.05rem; color: inherit; }
 .swatch span { opacity: 0.8; font-variant-numeric: tabular-nums; }
 .swatch em { font-style: normal; opacity: 0.8; }
@@ -318,6 +320,9 @@ This slide uses `zoom: 0.75` in its frontmatter. The content shrinks to fit; the
 | `image: /picture.png` + `caption:` | picture on the right of a section slide |
 | `number: '02'` | small label above a section title |
 | `zoom: 0.8` | fit more content, footer unaffected |
+| `colorSchema: dark` | in the headmatter: the whole deck in dark mode |
+| `colorSchema: light dark` | opens light, with a light/dark toggle in the controls |
+| `signature: false` | on the `end` slide: hide the “Slidev theme · Delta” button |
 
 <Callout title="Components" variant="indigo">
 <code>&lt;BeforeAfter&gt;</code> for two-column comparisons, <code>&lt;Callout&gt;</code> for one key message per slide.

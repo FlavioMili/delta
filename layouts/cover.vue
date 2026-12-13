@@ -90,11 +90,11 @@ const hasMeta = computed(
   left: 0;
   font-size: 1.22rem;
   line-height: 1.48;
-  color: var(--ft-accent-soft);
+  color: var(--ft-on-dark-accent);
   max-width: 42rem;
   margin-bottom: 0;
   padding-left: 0.9rem;
-  border-left: 2px solid var(--ft-accent-band);
+  border-left: 2px solid var(--ft-on-dark-line);
 }
 
 .ft-cover-footer {

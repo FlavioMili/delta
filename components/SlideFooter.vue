@@ -117,7 +117,7 @@ const progress = computed(() => {
 .ft-footer-sep {
   width: 1px;
   height: 0.85em;
-  background: rgba(90, 52, 184, 0.45);
+  background: color-mix(in srgb, var(--ft-accent-ink) 45%, transparent);
 }
 
 .ft-footer-page {

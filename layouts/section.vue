@@ -110,10 +110,10 @@ const captionText = computed(() => props.caption || $frontmatter?.caption || '')
   right: 0;
   font-size: 1.12rem;
   line-height: 1.5;
-  color: var(--ft-accent-soft);
+  color: var(--ft-on-dark-accent);
   margin-bottom: 0;
   padding-left: 0.9rem;
-  border-left: 2px solid var(--ft-accent-band);
+  border-left: 2px solid var(--ft-on-dark-line);
 }
 
 .ft-section-figure {
@@ -132,7 +132,7 @@ const captionText = computed(() => props.caption || $frontmatter?.caption || '')
   bottom: 0;
   left: 0;
   width: 4px;
-  background: var(--ft-accent-band);
+  background: var(--ft-on-dark-line);
   z-index: 1;
 }
 

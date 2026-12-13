@@ -16,6 +16,10 @@ const authorText = computed(
   () => props.author || $frontmatter?.author || $slidev.configs.author || '',
 )
 
+// Theme signature, bottom right; `signature: false` hides it
+// (frontmatter only: Vue would turn an absent boolean prop into `false`)
+const showSignature = computed(() => $frontmatter?.signature !== false)
+
 // Accept just the handle (`FlavioMili`, `flaviomilinanni`, `flaviomi.li`) or a full URL
 const pick = (key: 'email' | 'github' | 'linkedin' | 'website') =>
   String(props[key] || $frontmatter?.[key] || '').trim()
@@ -80,6 +84,24 @@ const icons: Record<Kind, { path: string, stroke?: boolean }> = {
         </div>
       </div>
     </div>
+
+    <a
+      v-if="showSignature"
+      class="ft-end-signature"
+      href="https://github.com/FlavioMili/delta"
+      target="_blank"
+      rel="noopener"
+    >
+      <span class="ft-end-signature-made">Slidev theme</span>
+      <span class="ft-end-signature-dot" aria-hidden="true">·</span>
+      <span class="ft-end-signature-name">
+        <span class="ft-end-signature-delta" aria-hidden="true">Δ</span>
+        Delta
+      </span>
+      <svg class="ft-end-signature-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 17 17 7M8 7h9v9" />
+      </svg>
+    </a>
   </div>
 </template>
 
@@ -162,8 +184,8 @@ const icons: Record<Kind, { path: string, stroke?: boolean }> = {
 }
 
 .slidev-layout .ft-end-link:hover {
-  background: var(--ft-accent-band);
-  border-color: var(--ft-accent-band);
+  background: var(--ft-on-dark-line);
+  border-color: var(--ft-on-dark-line);
   color: var(--ft-graphite);
 }
 
@@ -171,5 +193,64 @@ const icons: Record<Kind, { path: string, stroke?: boolean }> = {
   width: 1rem;
   height: 1rem;
   flex: 0 0 auto;
+}
+
+/* Theme signature: quiet until hovered */
+.slidev-layout .ft-end-signature {
+  position: absolute;
+  right: 2.25rem;
+  bottom: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.75rem;
+  border: 1px solid rgba(216, 203, 239, 0.22);
+  border-radius: 999px;
+  color: var(--ft-on-dark-muted);
+  font-family: var(--ft-font-sans);
+  font-size: 0.68rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.ft-end-signature-name {
+  font-family: var(--ft-font-display);
+  font-size: 0.8rem;
+  color: var(--ft-on-dark-line);
+  transition: color 160ms ease;
+}
+
+.ft-end-signature-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ft-end-signature-dot {
+  opacity: 0.6;
+}
+
+.ft-end-signature-delta {
+  /* Inter's Δ is close to equilateral; only this glyph is loaded (styles/index.ts) */
+  font-family: 'Inter', var(--ft-font-sans);
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.ft-end-signature-arrow {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.slidev-layout .ft-end-signature:hover {
+  background: var(--ft-on-dark-line);
+  border-color: var(--ft-on-dark-line);
+  color: var(--ft-graphite);
+}
+
+.slidev-layout .ft-end-signature:hover .ft-end-signature-name {
+  color: var(--ft-graphite);
 }
 </style>

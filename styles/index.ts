@@ -10,3 +10,12 @@ if (typeof document !== 'undefined' && !document.getElementById('ft-cal-sans')) 
   link.href = 'https://fonts.googleapis.com/css2?family=Cal+Sans&display=swap'
   document.head.appendChild(link)
 }
+
+// The Δ of the end-slide signature: just that one glyph from Inter (a few hundred bytes)
+if (typeof document !== 'undefined' && !document.getElementById('ft-delta-glyph')) {
+  const link = document.createElement('link')
+  link.id = 'ft-delta-glyph'
+  link.rel = 'stylesheet'
+  link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@700&text=%CE%94&display=swap'
+  document.head.appendChild(link)
+}

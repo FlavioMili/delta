@@ -32,6 +32,9 @@
   --ft-dark: var(--ft-graphite);
   --ft-on-dark: var(--ft-frost);
   --ft-on-dark-muted: #b9b3a8;
+  /* lavenders on the dark layouts: the same in light and dark mode */
+  --ft-on-dark-accent: #f1ecfc;
+  --ft-on-dark-line: #d8cbef;
 
   /* legacy variant names kept so existing slides keep working */
   --ft-teal: var(--ft-violet);
@@ -44,6 +47,10 @@
   --ft-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ft-footer-height: 2rem;
+
+  /* table row rules, drawn on top of the column tints */
+  --ft-rule-soft: rgba(51, 49, 46, 0.09);
+  --ft-rule: rgba(51, 49, 46, 0.25);
 
   /* Slidev overrides */
   --slidev-theme-primary: var(--ft-accent);
@@ -403,19 +410,57 @@ pre.shiki,
 .slidev-layout th:first-child { background: transparent; }
 
 /* row rules sit on top of the tints: use a translucent graphite */
-.slidev-layout td { border-bottom-color: rgba(51, 49, 46, 0.09); }
-.slidev-layout th { border-bottom-color: rgba(51, 49, 46, 0.25); }
+.slidev-layout td { border-bottom-color: var(--ft-rule-soft); }
+.slidev-layout th { border-bottom-color: var(--ft-rule); }
 
 /* label/value tables written with an empty header row: hide that row */
 .slidev-layout thead:not(:has(th:not(:empty))) { display: none; }
 
 /* Links on the dark layouts: lavender instead of dark violet */
-:is(.ft-cover, .ft-section, .ft-end) a:not(.ft-end-link) {
-  color: var(--ft-accent-band);
+:is(.ft-cover, .ft-section, .ft-end) a:not(.ft-end-link, .ft-end-signature) {
+  color: var(--ft-on-dark-line);
   border-bottom-color: rgba(216, 203, 239, 0.45);
 }
 
-:is(.ft-cover, .ft-section, .ft-end) a:not(.ft-end-link):hover {
+:is(.ft-cover, .ft-section, .ft-end) a:not(.ft-end-link, .ft-end-signature):hover {
   color: var(--ft-on-dark);
   border-bottom-color: var(--ft-on-dark);
+}
+
+/* ------------------------------------------------------------------
+   Dark mode: set `colorSchema: dark` in the deck's headmatter.
+   Same roles, warm graphite instead of paper; cover, section and end
+   slides go one step deeper so they still read as the important ones.
+   ------------------------------------------------------------------ */
+html.dark {
+  --ft-bg: #262523;
+  --ft-surface: #2f2d2a;
+  --ft-code-bg: #1d1c1a;
+  --ft-border: #3b3935;
+  --ft-border-strong: #55524c;
+
+  --ft-ink: var(--ft-frost);
+  --ft-ink-muted: #c2bcb2;
+  --ft-ink-subtle: #948d82;
+
+  --ft-accent-ink: #c4abff;
+  --ft-accent-soft: #382e50;
+  --ft-accent-band: #352c48;
+  --ft-accent-progress: #6a52b8;
+  --ft-accent-pending: #2f2d2a;
+
+  --ft-dark: #1a1917;
+
+  --ft-rule-soft: rgba(245, 243, 238, 0.07);
+  --ft-rule: rgba(245, 243, 238, 0.2);
+
+  --slidev-slide-container-background: #121110;
+  --slidev-code-tab-divider: var(--ft-border);
+}
+
+/* on dark, lime can be the text colour itself */
+html.dark .slidev-layout mark {
+  background: rgba(214, 255, 121, 0.12);
+  color: var(--ft-lime);
+  border-radius: 2px;
 }

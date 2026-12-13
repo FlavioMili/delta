@@ -7,11 +7,14 @@ before/after panels, inline code diffs and tables that point at the result.
 
 [Talks made with Delta](./TALKS.md)
 
-| | |
+| Light | Dark |
 |---|---|
-| ![Cover slide](docs/screenshots/cover.png) | ![Section slide with image](docs/screenshots/section.png) |
-| ![Palette slide](docs/screenshots/palette.png) | ![Tables with violet column gradient](docs/screenshots/tables.png) |
-| ![Before/after code panels](docs/screenshots/before-after.png) | ![Inline code diffs](docs/screenshots/diffs.png) |
+| ![Cover](docs/screenshots/cover.png) | ![Cover, dark mode](docs/screenshots/dark-cover.png) |
+| ![Section slide with image](docs/screenshots/section.png) | ![Section slide with image, dark mode](docs/screenshots/dark-section.png) |
+| ![Palette](docs/screenshots/palette.png) | ![Palette, dark mode](docs/screenshots/dark-palette.png) |
+| ![Tables with violet column gradient](docs/screenshots/tables.png) | ![Tables with violet column gradient, dark mode](docs/screenshots/dark-tables.png) |
+| ![Before/after code panels](docs/screenshots/before-after.png) | ![Before/after code panels, dark mode](docs/screenshots/dark-before-after.png) |
+| ![Inline code diffs](docs/screenshots/diffs.png) | ![Inline code diffs, dark mode](docs/screenshots/dark-diffs.png) |
 
 ## Use it
 
@@ -43,6 +46,23 @@ Or point at a local clone while you tweak it: `theme: ../delta`.
   so present online or export to PDF.
 - **Code** — night blocks on graphite.
 
+## Light or dark
+
+Light is the default. For a dark deck, add one line to the headmatter:
+
+```yaml
+---
+theme: delta
+colorSchema: dark
+---
+```
+
+Same roles, warm graphite instead of paper; cover, section and end slides go one step deeper.
+
+Want the audience to choose? `colorSchema: light dark` opens in light and adds a ☾ / ☀ toggle to
+Slidev's controls bar (bottom left); `dark light` opens in dark. The [live showcase](https://flaviomili.github.io/delta/)
+uses it, so try the toggle there.
+
 ## Layouts
 
 | layout | what it is | frontmatter |
@@ -52,7 +72,7 @@ Or point at a local clone while you tweak it: `theme: ../delta`.
 | `section` | dark chapter divider | `number`, `image`, `imagePosition`, `caption` |
 | `two-cols` | `::header::`, default and `::right::` slots | `ratio` (`1:1`, `3:2`, `2:3`, `5:7`, `7:5`), `divider` |
 | `statement` | one big sentence | `note` |
-| `end` | closing slide with link buttons | `author`, `github`, `linkedin`, `website`, `email` |
+| `end` | closing slide with link buttons and a small “Slidev theme · Delta” signature | `author`, `github`, `linkedin`, `website`, `email`, `signature: false` |
 
 `section` images live in `public/` and are written as `image: /picture.png`.
 On the `end` slide give just the handle: `github: user`, `linkedin: handle` (the `/in/` profile),
