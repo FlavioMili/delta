@@ -27,10 +27,11 @@ jobs:
 
       - run: npm ci
 
-      # The site lives at https://<user>.github.io/<repo>/, so build with that base path
-      - run: npx slidev build --base /${{ github.event.repository.name }}/
+      # Ask Pages where the site lives (https://<user>.github.io/<repo>/) and build with that base path
+      - id: pages
+        uses: actions/configure-pages@v5
 
-      - uses: actions/configure-pages@v5
+      - run: npx slidev build --base ${{ steps.pages.outputs.base_path }}/
 
       - uses: actions/upload-pages-artifact@v3
         with:

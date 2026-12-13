@@ -7,6 +7,12 @@ before/after panels, inline code diffs and tables that point at the result.
 
 [Talks made with Delta](./TALKS.md)
 
+| | |
+|---|---|
+| ![Cover slide](docs/screenshots/cover.png) | ![Section slide with image](docs/screenshots/section.png) |
+| ![Palette slide](docs/screenshots/palette.png) | ![Tables with violet column gradient](docs/screenshots/tables.png) |
+| ![Before/after code panels](docs/screenshots/before-after.png) | ![Inline code diffs](docs/screenshots/diffs.png) |
+
 ## Use it
 
 In your Slidev deck:
